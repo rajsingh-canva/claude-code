@@ -71,10 +71,10 @@ If `doc-coauthoring` runs in plan mode, the Business Analyst does its Stage 1 qu
 **When:** creating, editing or deleting a skill.
 
 - Runtime copy: `~/Work/.skills/<name>/`, registered by symlink `~/.claude/skills/<name>` → `~/Work/.skills/<name>`. A new skill needs that symlink.
-- Git copy: `~/Work/claude-code/.skills/<name>/`. Both copies must end up identical.
+- Git copy: `.agents/skills/<name>/` in the toolkit checkout. Both copies must end up identical.
 - To ship a skill change ("ship it"), in this order, in the same session:
   1. Create a `claude-code` worktree on a new branch from `origin/main` (see Worktrees).
-  2. Copy the changed skill files from `~/Work/.skills/<name>/` into the worktree's `.skills/<name>/`.
+  2. Copy the changed skill files from `~/Work/.skills/<name>/` into the worktree's `.agents/skills/<name>/`.
   3. Commit, push, `gh pr create` (see Git). Stop at the open PR — don't merge.
 - Resolution order: local skill → installed plugin skill → `~/.claude/plugins/marketplaces/anthropic-agent-skills/skills/<name>/` (only if the first two are missing or failing).
 
