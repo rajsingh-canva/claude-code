@@ -4,15 +4,14 @@ Reusable skills for Codex and Claude Code, with Claude Code's tmux workflows, SD
 
 ## Use the shared skills
 
-Open this checkout in Codex or Claude Code. Codex discovers project skills through `.agents/skills/`, and Claude Code discovers them through `.claude/skills/`. Both use the same skill folders in `.skills/`, including their supporting files. `AGENTS.md` provides shared project guidance, which `CLAUDE.md` imports.
+Open this checkout in Codex or Claude Code. Codex discovers the shared skill folders in `.agents/skills/` directly. Claude Code discovers those same folders through relative links in `.claude/skills/`. The root `.skills` link supports existing installations that use the old path. `AGENTS.md` provides shared project guidance, which `CLAUDE.md` imports.
 
-In Codex, type `$workato-api-builder` to select a skill. In Claude Code, type `/workato-api-builder`. Each skill documents any tools, credentials, or local services it requires. Other Agent Skills-compatible clients can use the source folders in `.skills/` through their own installation or discovery mechanism.
+In Codex, type `$workato-api-builder` to select a skill. In Claude Code, type `/workato-api-builder`. Each skill documents any tools, credentials, or local services it requires. Other Agent Skills-compatible clients can use the source folders in `.agents/skills/` through their own installation or discovery mechanism.
 
-When adding a skill, add its source to `.skills/<name>/` and create the two relative links from the repository root:
+When adding a skill, put its source in `.agents/skills/<name>/` and create the Claude Code link from the repository root.
 
 ```bash
-ln -s "../../.skills/<name>" ".agents/skills/<name>"
-ln -s "../../.skills/<name>" ".claude/skills/<name>"
+ln -s "../../.agents/skills/<name>" ".claude/skills/<name>"
 ```
 
 ## Claude Code integrations
@@ -56,7 +55,7 @@ claude-code/
 │   └── main.py             # Lead agent + parallel workers + synthesis
 ├── prompts/                # System prompts for agent roles
 │   └── orchestrator.md     # Teaches the lead agent how to delegate
-├── .skills/                # Custom Claude Code skills
+├── .agents/skills/         # Shared skill sources
 │   ├── notebooklm/         # Google NotebookLM via CLI
 │   ├── research-notes/     # Research via NotebookLM
 │   ├── obsidian-cli/       # Obsidian vault CLI operations
