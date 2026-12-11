@@ -1,8 +1,21 @@
-# claude-code
+# AI Agent Toolkit
 
-Personal Claude Code toolkit — tmux multi-agent workflows, SDK orchestrator, and custom skills.
+Reusable skills for Codex and Claude Code, with Claude Code's tmux workflows, SDK orchestrator, and mods.
 
-## Quick Start
+## Use the shared skills
+
+Open this checkout in Codex or Claude Code. Codex discovers project skills through `.agents/skills/`, and Claude Code discovers them through `.claude/skills/`. Both use the same skill folders in `.skills/`, including their supporting files. `AGENTS.md` provides shared project guidance, which `CLAUDE.md` imports.
+
+In Codex, type `$workato-api-builder` to select a skill. In Claude Code, type `/workato-api-builder`. Each skill documents any tools, credentials, or local services it requires. Other Agent Skills-compatible clients can use the source folders in `.skills/` through their own installation or discovery mechanism.
+
+When adding a skill, add its source to `.skills/<name>/` and create the two relative links from the repository root:
+
+```bash
+ln -s "../../.skills/<name>" ".agents/skills/<name>"
+ln -s "../../.skills/<name>" ".claude/skills/<name>"
+```
+
+## Claude Code integrations
 
 ```bash
 # Clone and set up

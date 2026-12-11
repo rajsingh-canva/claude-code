@@ -1,8 +1,11 @@
 # macOS
 .DS_Store
 
-# Claude Code
+# Claude Code settings and runtime files
 .claude/
+!/.claude/
+/.claude/*
+!/.claude/skills/
 
 # Environment
 .env
