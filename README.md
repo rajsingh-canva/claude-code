@@ -64,6 +64,7 @@ claude-code/
 │   ├── daily-note/         # Obsidian daily notes + Jira/Slack
 │   ├── mdm-profile-builder/ # Apple MDM configuration profiles
 │   ├── workato-api-builder/ # Workato schemas + FUNC recipe functions
+│   ├── responsive-screen-checks/ # Screen size checks for websites
 │   └── windows-vm-builder/ # Windows 11 golden images with Packer
 ├── mods/                   # Claude Code mods (local marketplace "raj-mods")
 │   ├── agent-progress/     # Subagent progress bars above the prompt
@@ -123,6 +124,7 @@ uv run main.py "task description" /path/to/project [--workers N] [--model MODEL]
 | **daily-note** | Generate and manage Obsidian daily notes with Jira (incl. ticket transitions) and Slack integration |
 | **mdm-profile-builder** | Build Apple MDM configuration profiles (`.mobileconfig`) — payload types, profile anatomy reference |
 | **workato-api-builder** | Turn an API JSON response into a Workato `object_definition` schema and scaffold reusable FUNC recipe functions; extract single-item samples from multi-item responses |
+| **responsive-screen-checks** | Test a website at the phone, tablet, foldable and laptop sizes people in Australia use, and add a pull request check that fails on layout problems |
 | **windows-vm-builder** | Build Windows 11 golden images on macOS using Packer + Parallels Desktop |
 
 ## Mods
