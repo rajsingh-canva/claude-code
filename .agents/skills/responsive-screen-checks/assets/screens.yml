@@ -1,0 +1,48 @@
+name: Screen sizes
+
+# Checks every pull request at the phone, tablet and laptop sizes in tests/screens.json.
+# Suits a plain static site with its tests in tests/. For a site with a build step, build it first and serve the output.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: screens-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screens:
+    name: Usable at every screen size
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Install Safari and Chrome engines
+        run: npx playwright-core install --with-deps chromium webkit
+      - name: Check every screen size
+        run: |
+          python3 -m http.server 8765 --directory .. > /dev/null 2>&1 &
+          sleep 1
+          node screens.js
+        env:
+          OUT: ${{ runner.temp }}/shots
+      - name: Save screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: ${{ runner.temp }}/shots
+          retention-days: 7
+          if-no-files-found: ignore
