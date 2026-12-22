@@ -95,6 +95,17 @@ The user runs several sessions across projects at once, so the main checkout sta
 **When:** committing, pushing or opening a PR.
 
 1. Work on a descriptively named branch in its own worktree, cut from an up-to-date `origin/main` (see Worktrees).
-2. Squash the branch to one clean commit before pushing.
-3. PR description: short **What / Why / Tested** bullets. No attribution footer.
+2. Squash the branch to one clean commit before pushing (exception: Screenshots in PRs).
+3. PR description: short **What / Why / Tested** bullets, plus screenshots for visual changes (see Screenshots in PRs). No attribution footer.
 4. Merge only when the user explicitly asks, and then use squash and merge. Don't mention merging otherwise.
+
+## Screenshots in PRs (all repos)
+
+**When:** a PR changes a UI, or its effect is easiest to see in a picture (pages, styles, images, diagrams, terminal output). Skip it for changes nobody can see.
+
+1. Add a **Screenshots** section to the PR description with before and after, side by side or one above the other, and a label on each. For something new, show only the after.
+2. For web pages and apps, show both desktop and mobile. Never only one of them.
+3. Take "before" from the base branch and "after" from the PR branch, at the same screen size with the same content. Retake them if a later commit changes how it looks.
+4. Keep the image files out of the merge: commit them to the PR branch, delete them in the next commit, and push both together. This is the one exception to squashing before the push. Merge with squash and merge so the images don't reach `main`.
+5. Embed each image by the hash of the commit that added it: `![what it shows](https://github.com/<owner>/<repo>/blob/<commit>/<file>?raw=true)`. Read the description back to check that the embeds are still there. If a tool removed one, use a plain link to the image.
+6. Check each image for private details (names, emails, client data, tokens) before pushing. Anyone can see images pushed to a public repo, even after they are deleted from the branch.
